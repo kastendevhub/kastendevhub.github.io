@@ -27,7 +27,7 @@ It would be easy to be cynical about a "lift the monolith onto Kubernetes" proje
 - **Built-in certificate management.** TLS is handled end-to-end through cert-manager, with `ClusterIssuer`s signing internal service certs and public routes.
 - **An "all-included" option.** You can run every database inside OpenShift on ODF — or any CSI-capable storage — for a fully self-contained platform.
 - **Freedom of choice.** Customers can externalize attachments to S3-compatible object storage, and swap the bundled DB2U engine for an external MSSQL or MySQL if they prefer.
-- **A state-of-the-art bundled database.** When you *do* use DB2U, it follows modern practices for running databases on Kubernetes: operator-driven, encryption at rest, replication. (We wrote a [dedicated DB2U blueprint](https://github.com/kastendevhub/enterprise-blueprint/tree/main/maximo/manage/db2u) to make it recoverable in a DR context.)
+- **A state-of-the-art bundled database.** When you *do* use DB2U, it follows modern practices for running databases on Kubernetes: operator-driven, encryption at rest, replication. (We wrote a [dedicated DB2U blueprint](https://github.com/kastenhq/blueprint-ai/tree/main/maximo-example/manage/db2u) to make it recoverable in a DR context.)
 - **Pluggability.** Most customers start with the Manage component, but Visual Inspection, Monitor, Optimizer, Health, Predict and more can be added. CRDs plus the Operator Lifecycle Manager make the whole thing a genuinely pluggable architecture.
 - **Day-2 operability with Tekton.** Deployment and upgrades are driven by OpenShift Pipelines, which makes the platform far more operable than a hand-rolled install ever would be.
 
@@ -47,7 +47,7 @@ We now protect many Maximo customer instances. We remain committed to helping cu
 
 ## What we actually protect
 
-We captured the full setup in an open [enterprise blueprint for Maximo](https://github.com/kastendevhub/enterprise-blueprint/tree/main/maximo). Rather than one monolithic backup, MAS protection is organized around its components. The blueprint today covers the three that virtually every deployment relies on:
+We captured the full setup in an open [blueprint for Maximo](https://github.com/kastenhq/blueprint-ai/tree/main/maximo-example). Rather than one monolithic backup, MAS protection is organized around its components. The blueprint today covers the three that virtually every deployment relies on:
 
 | Component | Namespace | What we protect |
 |---|---|---|
@@ -101,4 +101,4 @@ We see it constantly: customers who first came to Kasten **for Maximo** quickly 
 
 ## Let's talk
 
-If you are running — or planning to run — Maximo on OpenShift and want to talk through backup, in-place restore, and full disaster recovery, we'd genuinely enjoy the conversation. The [Maximo enterprise blueprint](https://github.com/kastendevhub/enterprise-blueprint/tree/main/maximo) is open; dig into the subpages to see exactly how each component is protected and restored. And don't hesitate to reach out — we're more than happy to share our vision and help you get there.
+If you are running — or planning to run — Maximo on OpenShift and want to talk through backup, in-place restore, and full disaster recovery, we'd genuinely enjoy the conversation. The [Maximo blueprint](https://github.com/kastenhq/blueprint-ai/tree/main/maximo-example) is open; dig into the subpages to see exactly how each component is protected and restored. And don't hesitate to reach out — we're more than happy to share our vision and help you get there.
