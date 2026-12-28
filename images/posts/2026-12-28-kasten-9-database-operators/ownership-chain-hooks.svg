@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 970" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Order of backupPrehook, PVC snapshots and backupPosthook around the ownership chain of a Db2uCluster and a CNPG Cluster">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b7a"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2560c"/></marker>
+  </defs>
+  <rect width="1200" height="970" fill="#ffffff"/>
+
+  <!-- step headers -->
+  <g font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <path d="M20 20H285L305 48L285 76H20z" fill="#c2560c"/><text x="155" y="55">1. backupPrehook</text>
+    <path d="M315 20H865L885 48L865 76H315L335 48z" fill="#00834a"/><text x="600" y="55">2. Kasten snapshots the PVCs</text>
+    <path d="M895 20H1180V76H895L915 48z" fill="#1f5fa8"/><text x="1045" y="55">3. backupPosthook</text>
+  </g>
+
+  <!-- DB2u row -->
+  <rect x="20" y="96" width="1160" height="480" rx="10" fill="#f5f7f9"/>
+  <text x="40" y="128" font-size="19" font-weight="700" fill="#22303c">DB2u: dump, then snapshot</text>
+
+  <rect x="40" y="250" width="250" height="180" rx="8" fill="#fff" stroke="#c2560c" stroke-width="2"/>
+  <g font-size="16" fill="#22303c">
+    <text x="56" y="280" font-weight="700">In the engine pod:</text>
+    <text x="56" y="310">• online backup, logs included</text>
+    <text x="56" y="336">• copy the encryption key</text>
+    <text x="56" y="362">• sync to disk</text>
+    <text x="56" y="402" fill="#c2560c">Written to the backup PVC</text>
+  </g>
+
+  <g font-size="17" text-anchor="middle" fill="#22303c">
+    <rect x="480" y="146" width="240" height="44" rx="6" fill="#dff3e8" stroke="#00834a" stroke-width="2.5"/><text x="600" y="174" font-weight="700">Db2uCluster (top CR)</text>
+    <rect x="500" y="220" width="200" height="40" rx="6" fill="#fff" stroke="#5b6b7a"/><text x="600" y="246">Formation</text>
+    <rect x="500" y="290" width="200" height="40" rx="6" fill="#fff" stroke="#5b6b7a"/><text x="600" y="316">StatefulSet</text>
+    <rect x="500" y="360" width="200" height="40" rx="6" fill="#fff" stroke="#5b6b7a"/><text x="600" y="386">Pod</text>
+  </g>
+  <text x="735" y="164" font-size="15" fill="#00834a">BlueprintBinding</text>
+  <text x="735" y="183" font-size="15" fill="#00834a">matches here</text>
+  <g stroke="#5b6b7a" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M600 190V218"/><path d="M600 260V288"/><path d="M600 330V358"/>
+    <path d="M600 400V430H380V458"/><path d="M600 400V430H490V458"/><path d="M600 400V458"/><path d="M600 400V430H710V458"/><path d="M600 400V430H820V458"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#22303c">
+    <rect x="330" y="460" width="100" height="56" rx="6" fill="#ffe9d9" stroke="#c2560c" stroke-width="2.5"/><text x="380" y="484" font-weight="700">backup</text><text x="380" y="504">PVC</text>
+    <rect x="440" y="460" width="100" height="56" rx="6" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="490" y="484">data</text><text x="490" y="504">PVC</text>
+    <rect x="550" y="460" width="100" height="56" rx="6" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="600" y="484">active logs</text><text x="600" y="504">PVC</text>
+    <rect x="660" y="460" width="100" height="56" rx="6" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="710" y="484">meta</text><text x="710" y="504">PVC</text>
+    <rect x="770" y="460" width="100" height="56" rx="6" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="820" y="484">temp</text><text x="820" y="504">PVC</text>
+    <text x="600" y="550" font-size="16" font-weight="700" fill="#00834a">All five are snapshotted after the dump is complete</text>
+  </g>
+  <path d="M165 430V488H326" stroke="#c2560c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+
+  <rect x="910" y="250" width="250" height="180" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+  <g font-size="16" fill="#22303c">
+    <text x="926" y="280" font-weight="700">Check that:</text>
+    <text x="926" y="310">• the backup image exists</text>
+    <text x="926" y="336">• the key file exists</text>
+    <text x="926" y="402" fill="#1f5fa8">The hook fails if not</text>
+  </g>
+
+  <!-- CNPG row -->
+  <rect x="20" y="596" width="1160" height="354" rx="10" fill="#f5f7f9"/>
+  <text x="40" y="628" font-size="19" font-weight="700" fill="#22303c">CloudNativePG: pause a replica, then snapshot it</text>
+
+  <rect x="40" y="730" width="250" height="130" rx="8" fill="#fff" stroke="#c2560c" stroke-width="2"/>
+  <g font-size="16" fill="#22303c">
+    <text x="56" y="760" font-weight="700">On one replica:</text>
+    <text x="56" y="790">• pause WAL replay</text>
+    <text x="56" y="832" fill="#c2560c">The primary keeps serving</text>
+  </g>
+
+  <g font-size="17" text-anchor="middle" fill="#22303c">
+    <rect x="480" y="650" width="240" height="44" rx="6" fill="#dff3e8" stroke="#00834a" stroke-width="2.5"/><text x="600" y="678" font-weight="700">Cluster (top CR)</text>
+    <rect x="365" y="752" width="200" height="44" rx="6" fill="#ffe9d9" stroke="#c2560c" stroke-width="2.5"/><text x="465" y="780" font-weight="700">Replica pod</text>
+    <rect x="635" y="752" width="200" height="44" rx="6" fill="#fff" stroke="#5b6b7a"/><text x="735" y="780">Primary pod</text>
+    <rect x="365" y="856" width="200" height="44" rx="6" fill="#fff" stroke="#00834a" stroke-width="2.5"/><text x="465" y="884" font-weight="700">Replica PVC</text>
+    <rect x="635" y="856" width="200" height="44" rx="6" fill="#eceff1" stroke="#8a97a3" stroke-dasharray="6 4"/><text x="735" y="884" fill="#5b6b7a">Primary PVC</text>
+  </g>
+  <text x="735" y="668" font-size="15" fill="#00834a">BlueprintBinding</text>
+  <text x="735" y="687" font-size="15" fill="#00834a">matches here</text>
+  <g stroke="#5b6b7a" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M600 694V722H465V750"/><path d="M600 694V722H735V750"/><path d="M465 796V854"/><path d="M735 796V854"/>
+  </g>
+  <path d="M290 774H361" stroke="#c2560c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+  <g font-size="15" text-anchor="middle">
+    <text x="465" y="926" font-weight="700" fill="#00834a">Snapshotted while paused</text>
+    <text x="735" y="926" fill="#5b6b7a">Excluded by the policy filter</text>
+  </g>
+
+  <rect x="910" y="730" width="250" height="130" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+  <g font-size="16" fill="#22303c">
+    <text x="926" y="760" font-weight="700">On the same replica:</text>
+    <text x="926" y="790">• resume WAL replay</text>
+    <text x="926" y="832" fill="#1f5fa8">The replica catches up</text>
+  </g>
+</svg>

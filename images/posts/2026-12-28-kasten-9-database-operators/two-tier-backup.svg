@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Two-tier backup: the operator writes to RustFS inside the namespace, Kasten snapshots the RustFS PVC and exports it">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b7a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00834a"/></marker>
+  </defs>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <rect x="20" y="20" width="690" height="460" rx="10" fill="#f5f7f9" stroke="#5b6b7a" stroke-dasharray="7 5"/>
+  <text x="40" y="52" font-size="19" font-weight="700" fill="#22303c">Application namespace</text>
+  <text x="40" y="78" font-size="16" fill="#c2560c">Tier 1: the operator writes its native backup locally</text>
+
+  <g font-size="17" text-anchor="middle" fill="#22303c">
+    <rect x="45" y="130" width="230" height="84" rx="8" fill="#fff" stroke="#c2560c" stroke-width="2"/>
+    <text x="160" y="166" font-weight="700">CNPG Cluster</text><text x="160" y="192" font-size="15">+ Barman Cloud plugin</text>
+    <rect x="45" y="330" width="230" height="84" rx="8" fill="#eceff1" stroke="#8a97a3" stroke-dasharray="6 4"/>
+    <text x="160" y="366" fill="#5b6b7a">Database PVCs</text><text x="160" y="392" font-size="15" fill="#5b6b7a">excluded by the policy filter</text>
+    <rect x="455" y="130" width="230" height="84" rx="8" fill="#dff3e8" stroke="#00834a" stroke-width="2.5"/>
+    <text x="570" y="166" font-weight="700">RustFS Deployment</text><text x="570" y="192" font-size="15">BlueprintBinding matches here</text>
+    <rect x="455" y="330" width="230" height="84" rx="8" fill="#fff" stroke="#00834a" stroke-width="2.5"/>
+    <text x="570" y="366" font-weight="700">RustFS PVC</text><text x="570" y="392" font-size="15">base backups + WAL</text>
+    <text x="365" y="126" font-size="15">base backups</text><text x="365" y="146" font-size="15">+ continuous WAL</text>
+    <text x="365" y="196" font-size="15" fill="#5b6b7a">(S3 protocol)</text>
+  </g>
+  <g stroke="#5b6b7a" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M275 172H452"/><path d="M160 214V327"/><path d="M570 214V327"/>
+  </g>
+
+  <text x="750" y="78" font-size="16" fill="#00834a">Tier 2: Kasten moves and protects the data</text>
+  <rect x="800" y="330" width="140" height="84" rx="8" fill="#00834a"/>
+  <text x="870" y="379" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Kasten</text>
+  <path d="M685 372H797" stroke="#00834a" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="752" y="358" font-size="15" text-anchor="middle" fill="#00834a">snapshot</text>
+  <g font-size="16" text-anchor="middle" fill="#22303c">
+    <rect x="1000" y="120" width="180" height="60" rx="8" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="1090" y="146">S3 / Azure Blob</text><text x="1090" y="167" font-size="14">with immutability</text>
+    <rect x="1000" y="205" width="180" height="60" rx="8" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="1090" y="241">Veeam Vault</text>
+    <rect x="1000" y="290" width="180" height="60" rx="8" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="1090" y="326">VBR repository</text>
+    <rect x="1000" y="375" width="180" height="60" rx="8" fill="#fff" stroke="#00834a" stroke-width="2"/><text x="1090" y="411">NFS</text>
+  </g>
+  <g stroke="#00834a" stroke-width="2" fill="none" marker-end="url(#g)">
+    <path d="M940 372H970V150H997"/><path d="M940 372H970V235H997"/><path d="M940 372H970V320H997"/><path d="M940 372H970V405H997"/>
+  </g>
+  <text x="870" y="440" font-size="15" text-anchor="middle" fill="#00834a">export</text>
+</svg>
